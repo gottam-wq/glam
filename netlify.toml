@@ -1,0 +1,36 @@
+[build]
+  command = "php deploy/render.php"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/index.php"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/about.php"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/services.php"
+  to = "/services.html"
+  status = 200
+
+[[redirects]]
+  from = "/gallery.php"
+  to = "/gallery.html"
+  status = 200
+
+[[redirects]]
+  from = "/packages.php"
+  to = "/packages.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact.php"
+  to = "/contact.html"
+  status = 200
