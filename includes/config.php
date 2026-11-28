@@ -5,23 +5,17 @@
  */
 declare(strict_types=1);
 
-define('STATIC_SITE', PHP_SAPI === 'cli' && getenv('GLAM_STATIC_SITE') === '1');
-
-if (!STATIC_SITE && session_status() === PHP_SESSION_NONE) {
+if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-
-$booking_settings = json_decode(file_get_contents(__DIR__ . '/booking.json'), true, 512, JSON_THROW_ON_ERROR);
-define('OWNER_NAME', $booking_settings['owner']);
-define('WHATSAPP_NUM', $booking_settings['whatsapp']);
-define('BOOKING_SERVICES', $booking_settings['services']);
-unset($booking_settings);
 
 // ---- Business details --------------------------------------------------
 const SITE_NAME      = 'Glam by Sanyukta';
 const SITE_TAGLINE   = 'Beauty Parlour';
+const OWNER_NAME     = 'Sanyukta';
 const PHONE_DISPLAY  = '+91 94689 71373';
 const PHONE_TEL      = '+919468971373';   // used in tel: links
+const WHATSAPP_NUM   = '919468971373';    // country code + number, no "+"
 const SITE_EMAIL     = 'canaf698@gmail.com';
 const INSTAGRAM      = '_itsyukta';       // Instagram handle, no @
 const SITE_ADDRESS   = 'Narayanpur, Alwar, Rajasthan 301024';
@@ -38,6 +32,11 @@ const PAGES = [
     'gallery'  => ['file' => 'gallery.php',  'label' => 'Gallery'],
     'packages' => ['file' => 'packages.php', 'label' => 'Packages'],
     'contact'  => ['file' => 'contact.php',  'label' => 'Contact'],
+];
+
+// ---- Services shown in the booking form dropdown -----------------------
+const BOOKING_SERVICES = [
+    'Bridal makeup', 'Hair artistry', 'Skin rituals', 'Nail couture', 'Mehndi',
 ];
 
 // ---- Images ------------------------------------------------------------
@@ -90,22 +89,13 @@ function str_len(string $s): int
 
 function page_url(string $key): string
 {
-    $file = PAGES[$key]['file'] ?? PAGES['home']['file'];
-    if (!STATIC_SITE) {
-        return $file;
-    }
-    return $file === PAGES['home']['file'] ? '/' : '/' . pathinfo($file, PATHINFO_FILENAME) . '/';
-}
-
-function asset_url(string $path): string
-{
-    return (STATIC_SITE ? '/' : '') . 'assets/' . $path;
+    return PAGES[$key]['file'] ?? PAGES['home']['file'];
 }
 
 function img_url(string $key): string
 {
     $key = IMAGE_ALIASES[$key] ?? $key;
-    return asset_url('img/' . $key . '.jpg');
+    return 'assets/img/' . $key . '.jpg';
 }
 
 function whatsapp_url(string $message = ''): string

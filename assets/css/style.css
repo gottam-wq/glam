@@ -236,7 +236,6 @@ header.sc .tb{max-height:0}
 #ok.err ul{margin:8px 0 0 18px;padding:0}
 .hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .btn.wa{margin-top:14px}
-#booking-whatsapp[hidden]{display:none}
 
 /* ===== v2 expansion ===== */
 .stats{background:var(--ink);color:#fff;position:relative;z-index:2;padding:54px 0}

@@ -9,7 +9,7 @@ $errors = [];
 $old    = ['name' => '', 'phone' => '', 'service' => BOOKING_SERVICES[0], 'date' => ''];
 
 // ---- Handle booking form ------------------------------------------------
-if (!STATIC_SITE && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $old['name']    = trim((string) ($_POST['name'] ?? ''));
     $old['phone']   = trim((string) ($_POST['phone'] ?? ''));
     $old['service'] = trim((string) ($_POST['service'] ?? ''));
@@ -78,10 +78,8 @@ require __DIR__ . '/includes/header.php';
 <div class="pg show" id="p-contact"><section class="s pad"><div class="wrap sp" style="align-items:start">
 <div><h1 style="font-size:clamp(40px,6.5vw,84px)"><span class="ln"><span>Reserve <i class="gt">your seat</i></span></span></h1><div class="ci" style="margin-top:30px"><p><b>Owner</b><?= e(OWNER_NAME) ?></p><p><b>Call or WhatsApp</b><a href="tel:<?= e(PHONE_TEL) ?>"><?= e(PHONE_DISPLAY) ?></a></p><p><b>Email</b><a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></p><p><b>Visit</b><?= e(SITE_ADDRESS) ?></p><p><b>Hours</b><?= e(OPEN_HOURS) ?></p></div></div>
 
-<form class="form rv" id="booking" method="post" action="<?= STATIC_SITE ? '/api/bookings' : e(page_url('contact')) . '#booking' ?>"<?= STATIC_SITE ? '' : ' novalidate' ?>>
-<?php if (!STATIC_SITE): ?>
+<form class="form rv" id="booking" method="post" action="<?= e(page_url('contact')) ?>#booking" novalidate>
 <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-<?php endif; ?>
 <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <input class="in2" name="name" placeholder="Your name" aria-label="Name" maxlength="80" required value="<?= e($old['name']) ?>">
 <input class="in2" name="phone" placeholder="Phone number" inputmode="tel" aria-label="Phone" maxlength="18" required value="<?= e($old['phone']) ?>">
@@ -90,13 +88,10 @@ require __DIR__ . '/includes/header.php';
 <option<?= $svc === $old['service'] ? ' selected' : '' ?>><?= e($svc) ?></option>
 <?php endforeach; ?>
 </select>
-<input class="in2" name="date" type="date" aria-label="Date"<?= STATIC_SITE ? '' : ' min="' . date('Y-m-d') . '"' ?> value="<?= e($old['date']) ?>">
+<input class="in2" name="date" type="date" aria-label="Date" min="<?= date('Y-m-d') ?>" value="<?= e($old['date']) ?>">
 <div style="margin-top:20px"><button class="btn f" type="submit">Book on WhatsApp</button></div>
 
-<?php if (STATIC_SITE): ?>
-<div id="ok" role="status" aria-live="polite"><span id="booking-status"></span><br><a id="booking-whatsapp" class="btn f wa" target="_blank" rel="noopener" hidden>Tap here to send on WhatsApp</a></div>
-<script src="<?= e(asset_url('js/booking.js')) ?>" defer></script>
-<?php elseif ($errors): ?>
+<?php if ($errors): ?>
 <div id="ok" class="show err" role="alert"><ul><?php foreach ($errors as $er): ?><li><?= e($er) ?></li><?php endforeach; ?></ul></div>
 <?php elseif ($booked): ?>
 <div id="booked"><div id="ok" class="show" role="status">Thank you, <?= e($booked['name']) ?>!

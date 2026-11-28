@@ -18,7 +18,7 @@ $full_title = ($page_key === 'home') ? $page_title : $page_title . ' | ' . SITE_
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(asset_url('css/style.css?v=11')) ?>">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
 </head>
 <body>
 <div id="pre" aria-hidden="true"><div class="pn l"></div><div class="pn r"></div><div class="cc"><div class="lgc ph" data-img="brand/logo"></div><b><?= e(SITE_NAME) ?></b><em>Bridal &middot; Hair &middot; Skin &middot; Nails</em></div><div class="hint">Tap to enter</div></div>
@@ -34,7 +34,7 @@ try{
 </script>
 <div id="glow"></div>
 <header id="hd"><div class="wrap hb"><a class="logo" href="<?= e(page_url('home')) ?>"><i class="lgh ph" data-img="brand/logo"></i><span><?= e(SITE_NAME) ?></span></a>
-<nav id="nav"><?php foreach (PAGES as $key => $p): ?><a href="<?= e(page_url($key)) ?>"<?= $key === $page_key ? ' class="on"' : '' ?>><?= e($p['label']) ?></a><?php endforeach; ?><a class="mo" href="tel:<?= e(PHONE_TEL) ?>">Call <?= e(PHONE_DISPLAY) ?></a></nav>
+<nav id="nav"><?php foreach (PAGES as $key => $p): ?><a href="<?= e($p['file']) ?>"<?= $key === $page_key ? ' class="on"' : '' ?>><?= e($p['label']) ?></a><?php endforeach; ?><a class="mo" href="tel:<?= e(PHONE_TEL) ?>">Call <?= e(PHONE_DISPLAY) ?></a></nav>
 <a class="btn f hbtn" href="<?= e(page_url('contact')) ?>">Book now</a><button class="mb" id="mb" type="button">Menu</button></div></header>
 
 <main>
